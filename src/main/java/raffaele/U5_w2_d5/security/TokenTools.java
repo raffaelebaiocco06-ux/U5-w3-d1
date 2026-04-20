@@ -5,6 +5,7 @@ import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import raffaele.U5_w2_d5.entities.Dipendente;
+import raffaele.U5_w2_d5.exeptionn.UnauthorizedExeption;
 
 import java.util.Date;
 
@@ -28,8 +29,16 @@ public class TokenTools {
     }
 
 
-/*
-    public void verifyToken() {}
 
-*/
+    public void verifyToken(String token) {
+        //qui faccio il parse ovvero leggo e verifico la correttezza del token creato
+
+        try{
+            Jwts.parser().verifyWith(Keys.hmacShaKeyFor(secreet.getBytes())).build().parse(token);
+        } catch (Exception e) {
+            throw new UnauthorizedExeption("Problemi col token! Effettua di nuovo il login!");
+        }
+    }
+
+
 }

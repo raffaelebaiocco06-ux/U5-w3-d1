@@ -27,6 +27,11 @@ public class ErrorsHandler {
     public ErrorsWithListDTO handleValidationErrors(ValidationException ex) {
         return new ErrorsWithListDTO(ex.getMessage(), LocalDateTime.now(), ex.getErrors());
     }
+    @ExceptionHandler(UnauthorizedExeption.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public ErrorsPayload handleUnauthorizedEx(UnauthorizedExeption ex) {
+        return new ErrorsPayload(ex.getMessage(), LocalDateTime.now());
+    }
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR) // 500
     public ErrorsPayload handleGenericEx(Exception ex) {
