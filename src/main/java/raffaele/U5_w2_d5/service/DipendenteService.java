@@ -30,7 +30,7 @@ public class DipendenteService {
     public Dipendente salva(DipendenteDTO body) {
         if(this.dipendenteRepository.existsByEmail(body.email())) throw new BadRequestException("L'indirizzo email " + body.email() + " è già in uso!");
 
-        Dipendente nuovodipendente = new Dipendente(body.username(), body.email(), body.cognome(), body.nome());
+        Dipendente nuovodipendente = new Dipendente(body.username(), body.email(), body.cognome(), body.nome(), body.password());
 
         return dipendenteRepository.save(nuovodipendente);
     }
@@ -46,6 +46,10 @@ public class DipendenteService {
     public void findByIdAndDelete(long dipendenteId) {
         Dipendente trovato = this.findById(dipendenteId);
         this.dipendenteRepository.delete(trovato);
+    }
+    public Dipendente findByEmail(String email) {
+        return this.dipendenteRepository.findByEmail(email)
+                .orElseThrow(() -> new NotFoundException("L'utente con email " + email + " non è stato trovato!"));
     }
     public Dipendente avatarUpload(MultipartFile file, long id) {
         // 1. Controlli (file non più grande di tot, tipologia di file deve essere solo .gif,...)

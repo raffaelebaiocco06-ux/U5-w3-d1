@@ -23,15 +23,19 @@ public class Dipendente {
     @Column(nullable = false, unique = true)
     private String email;
     @Column(nullable = false)
+    private String password;
+
+    @Column(nullable = false)
     private String img;
 
 
-    public Dipendente(String username, String email, String cognome, String nome) {
+    public Dipendente(String username, String email, String cognome, String nome,String password) {
         this.username = username;
         this.img = "https://picsum.photos/200/300";
         this.email = email;
         this.cognome = cognome;
         this.nome = nome;
+        this.password=password;
     }
 }
 

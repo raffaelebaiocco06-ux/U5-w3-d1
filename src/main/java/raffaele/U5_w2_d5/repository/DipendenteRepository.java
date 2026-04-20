@@ -7,5 +7,7 @@ import java.util.Optional;
 
 public interface DipendenteRepository extends JpaRepository<Dipendente, Long> {
     boolean existsByEmail(String email);
+    Optional<Dipendente> findByEmail(String email);
+
 
 }
